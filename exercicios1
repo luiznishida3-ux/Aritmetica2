@@ -1,0 +1,141 @@
+package exercicios;
+import java.util.*;
+public class Aritmetica2 {
+	static Scanner entrada = new Scanner(System.in);
+public static void main(String[] args) {
+	//12MenorNumero();
+	//AreaTerrenoGrande();
+	//AreaTerrenoPequeno();
+	//MaiorDosTres();
+	//IMCcorporal();
+	//IMCMasculinoouFeminino();
+	velocidadepermitida();
+	entrada.close();
+}
+public static void Maiornumero() {
+	System.out.println("Digite um valor:");
+	int a = entrada.nextInt();
+	System.out.println("Digite outro valor:");
+	int b = entrada.nextInt();
+	if(a == b) {
+		System.out.println("Os numeros são iguais");
+	}else {
+	
+	int resultado = a > b ? a : b;
+	System.out.println("O valor maior é " + resultado);
+	}
+}
+public static void MenorNumero() {
+	System.out.println("Digite um valor:");
+	double a = entrada.nextInt();
+	System.out.println("Digite outro valor:");
+	double b = entrada.nextDouble();
+	double resultado = a < b ? a : b;
+	System.out.println("O valor menor é " + resultado);
+}
+public static void AreaTerrenoGrande() {
+	System.out.println("Digite a largura da base:");
+	double base = entrada.nextDouble();
+	System.out.println("Digite a altura:");
+	double altura = entrada.nextDouble();
+	double area = altura * base;
+	if(area >= 100) {
+		System.out.println("Terreno muito grande");
+	}
+}
+public static void AreaTerrenoPequeno() {
+	System.out.println("Digite a largura da base:");
+	double base = entrada.nextDouble();
+	System.out.println("Digite a altura:");
+	double altura = entrada.nextDouble();
+	double area = altura * base;
+	if(area <= 100) {
+		System.out.println("Terreno muito Pequeno");
+	}
+}
+public static void MaiorDosTres() {
+	System.out.print("Digite um valor:");
+	int a = entrada.nextInt();
+	System.out.print("Digite outro valor:");
+	int b = entrada.nextInt();
+	System.out.print("Digite mais um valor:");
+	int c = entrada.nextInt();
+	int resultadosAB = a > b ? a : b;
+	int resultadoFinal = resultadosAB > c ? resultadosAB : c;
+	System.out.print("O maior valor de todos é " + resultadoFinal);
+	}
+public static void IMCcorporal() {
+	System.out.print("Digite o peso da pessoa:");
+	double peso = entrada.nextDouble();
+	
+	System.out.println("Digite a altura da pessoa:");
+	double altura = entrada.nextDouble();
+	
+	double resultado = peso / Math.pow(altura, 2);
+	if(resultado < 20) {
+		System.out.println("Abaixo do peso");
+	}else if(resultado >= 20 && resultado < 25) {
+		System.out.println("Peso ideal");
+	}else if(resultado >= 25) {
+		System.out.println("Acima do peso");
+	}
+}
+public static void IMCMasculinoouFeminino() {
+	System.out.print("Digite o peso da pessoa:");
+	double peso = entrada.nextDouble();
+	System.out.print("Digite a altura da Pessoa:");
+	double altura = entrada.nextDouble();
+	System.out.print("Digite o sexo da pessoa:");
+	String sexo = entrada.next();
+	double resultado = peso / Math.pow(altura, 2);
+	switch(sexo) {
+	case "Feminino":
+		if(resultado < 19) {
+			System.out.println("Abaixo do peso");
+		}else if(resultado >= 19 && resultado < 24) {
+			System.out.println("Peso ideal");
+		}else if(resultado >= 24) {
+			System.out.println("Acima do peso");
+		}else {
+			System.out.println("Peso invalido");
+		}
+		break;
+	case "Masculino":
+		if(resultado < 20) {
+			System.out.println("Abaixo do peso");
+		}else if(resultado >= 19 && resultado < 24) {
+			System.out.println("Peso ideal");
+		}else if(resultado >= 24) {
+			System.out.println("Acima do peso");
+		}else {
+			System.out.println("peso invalido");
+		}
+		break;
+		default:
+			System.out.println("Sexo Invalido");
+			break;
+	}
+}
+public static void velocidadepermitida() {
+	System.out.print("Digite a aceleração do carro:");
+	double aceleracao = entrada.nextDouble();
+	System.out.println("Velocidade inicial do carro");
+	double inicial = entrada.nextDouble();
+	System.out.println("digite o tempo de percurso em segundos:");
+	int segundos = entrada.nextInt();
+	double KM = inicial + (aceleracao * segundos);
+	if(KM <= 40) {
+		System.out.println("muito lento");
+	}else if(KM > 40 && KM <= 60) {
+		System.out.println("Velocidade permitida");
+	}else if(KM > 60 && KM <= 80) {
+		System.out.println("Velocidade de cruzeiro");
+	}else if(KM > 80 && KM <= 120) {
+		System.out.println("Velocidade muito rapida");
+	}else if(KM > 120) {
+		System.out.println("Muito rapido");
+	}else {
+		System.out.println("O carro está parado");
+	}
+}
+}
